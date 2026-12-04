@@ -1,0 +1,92 @@
+# =============================================================================
+# The sample game's achievements
+#
+# One [id] section per achievement. The id is what the progress file uses,
+# so don't rename an id once players have progress (name/desc are free).
+#
+#   name, desc      shown in game. The vector font draws printable ASCII
+#                   (render/vecfont.h)
+#   event           what counts: an event name from core/events.c (game_started,
+#                   wave_cleared, shot_fired, score_changed, combo_changed,
+#                   game_over...) or one of the game's own from game/events.def
+#                   (pod_shot)
+#   count           how many matching events unlock it (default 1)
+#   scope           lifetime (default: adds up over all games) or game
+#   filters         min_wave, min_score, min_difficulty (easy/normal/hard/insane),
+#                   max_lives, flawless = 1 (no life lost in the wave; works with
+#                   wave_cleared), perfect = 1 (no shot missed in the wave),
+#                   value = N / min_value = N (the event's own value: see
+#                   core/events.h; e.g. combo_changed min_value 8 = a x8 combo)
+#                   mode = classic / endless / daily (only games in that mode)
+#   icon            optional: kill, wave, skill, score, hard, boss, power,
+#                   bonus, cosmos or ship (otherwise picked from the event)
+#
+# Order here = order on the achievements screen.
+# =============================================================================
+
+[first_flight]
+name  = FIRST FLIGHT
+desc  = START YOUR FIRST GAME
+event = game_started
+
+[first_pod]
+name  = FIRST POD
+desc  = SHOOT A POD
+event = pod_shot
+icon  = kill
+
+[pod_hunter]
+name  = POD HUNTER
+desc  = SHOOT 500 PODS
+event = pod_shot
+count = 500
+icon  = kill
+
+[clear_skies]
+name  = CLEAR SKIES
+desc  = CLEAR A WAVE
+event = wave_cleared
+
+[untouched]
+name  = UNTOUCHED
+desc  = CLEAR A WAVE WITHOUT LOSING A LIFE
+event = wave_cleared
+flawless = 1
+min_wave = 3
+
+[sharpshooter]
+name  = SHARPSHOOTER
+desc  = CLEAR A WAVE WITHOUT MISSING A SHOT
+event = wave_cleared
+perfect = 1
+
+[wave_ten]
+name  = TEN DOWN
+desc  = CLEAR WAVE 10
+event = wave_cleared
+min_wave = 10
+
+[chain]
+name  = CHAIN
+desc  = REACH A X8 COMBO
+event = combo_changed
+min_value = 8
+
+[five_figures]
+name  = FIVE FIGURES
+desc  = SCORE 10000 POINTS IN ONE GAME
+event = score_changed
+min_score = 10000
+
+[the_hard_way]
+name  = THE HARD WAY
+desc  = CLEAR WAVE 5 ON HARD OR INSANE
+event = wave_cleared
+min_wave = 5
+min_difficulty = hard
+
+[daily_run]
+name  = DAILY RUN
+desc  = FINISH A DAILY GAME
+event = game_over
+mode  = daily

@@ -1,0 +1,75 @@
+# =============================================================================
+# The rooms game's achievements
+#
+# One [id] section per achievement. The id is what the progress file uses,
+# so don't rename an id once players have progress (name/desc are free).
+#
+#   name, desc      shown in game. The vector font draws printable ASCII
+#                   (render/vecfont.h)
+#   event           what counts: an event name from core/events.c (game_started,
+#                   wave_cleared, shot_fired, score_changed, combo_changed,
+#                   game_over...) or one of the game's own from game/events.def
+#                   (enemy_shot, chest_opened, key_taken)
+#   count           how many matching events unlock it (default 1)
+#   scope           lifetime (default: adds up over all games) or game
+#   filters         min_wave, min_score, min_difficulty (easy/normal/hard/insane),
+#                   max_lives, flawless = 1 (no life lost in the wave; works with
+#                   wave_cleared), perfect = 1 (no shot missed in the wave),
+#                   value = N / min_value = N (the event's own value: see
+#                   core/events.h; e.g. combo_changed min_value 8 = a x8 combo)
+#                   mode = classic / endless / daily (only games in that mode)
+#   icon            optional: kill, wave, skill, score, hard, boss, power,
+#                   bonus, cosmos or ship (otherwise picked from the event)
+#
+# Order here = order on the achievements screen.
+# =============================================================================
+
+[first_steps]
+name  = FIRST STEPS
+desc  = START YOUR FIRST GAME
+event = game_started
+
+[first_crawler]
+name  = FIRST CRAWLER
+desc  = SHOOT A CRAWLER
+event = enemy_shot
+icon  = kill
+
+[exterminator]
+name  = EXTERMINATOR
+desc  = SHOOT 500 CRAWLERS
+event = enemy_shot
+count = 500
+icon  = kill
+
+[room_service]
+name  = ROOM SERVICE
+desc  = CLEAR A ROOM
+event = wave_cleared
+
+[untouched]
+name  = UNTOUCHED
+desc  = CLEAR A ROOM WITHOUT LOSING A LIFE
+event = wave_cleared
+flawless = 1
+min_wave = 3
+
+[room_ten]
+name  = TEN ROOMS
+desc  = CLEAR ROOM 10
+event = wave_cleared
+min_wave = 10
+
+[treasure_hunter]
+name  = TREASURE HUNTER
+desc  = OPEN 10 CHESTS
+event = chest_opened
+count = 10
+icon  = bonus
+
+[locksmith]
+name  = LOCKSMITH
+desc  = OPEN A LOCKED CHEST WITH ITS KEY
+event = chest_opened
+value = 1
+icon  = bonus

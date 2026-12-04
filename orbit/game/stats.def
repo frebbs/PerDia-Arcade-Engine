@@ -1,0 +1,15 @@
+/* =============================================================================
+ * game/stats.def: PerDia Orbit's own lifetime statistics (game manifest)
+ *
+ *     GAME_STAT(ID, "key_in_stats_cfg", "LABEL ON SCREEN", kind, EVENT, amount)
+ *
+ * kind is STAT_ADD (adds up) or STAT_BEST (keeps the highest); 'amount' may
+ * use the event as 'e'. An X-macro list, like game/events.def.
+ * ============================================================================= */
+
+GAME_STAT(FOES,     "foes",     "FOES DOWN",      STAT_ADD,  FOE_DOWN,      1)
+GAME_STAT(BOMBERS,  "bombers",  "BOMBERS DOWN",   STAT_ADD,  FOE_DOWN,      e->value == 1 ? 1 : 0)
+GAME_STAT(ROCKS,    "rocks",    "ROCKS BROKEN",   STAT_ADD,  ROCK_BROKEN,   1)
+GAME_STAT(CELLS,    "cells",    "CELLS DOCKED",   STAT_ADD,  CELLS_DOCKED,  e->value)
+GAME_STAT(SCRUBBED, "scrubbed", "HULL SCRUBBED",  STAT_ADD,  HULL_SCRUBBED, e->value)
+GAME_STAT(BEST_DOCK,"best_dock","MOST CELLS DOCKED AT ONCE", STAT_BEST, CELLS_DOCKED, e->value)

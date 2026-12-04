@@ -1,0 +1,20 @@
+/* =============================================================================
+ * game/events.def: PerDia Orbit's own events (part of the game manifest)
+ *
+ *     GAME_EVENT(ID, "name_in_data_files")   -> the enum value EVT_ID
+ *
+ * After the engine's ten (core/events.h). Each line says what its 'value' is.
+ * An X-macro list: no #pragma once on purpose.
+ * ============================================================================= */
+
+GAME_EVENT(FOE_DOWN,        "foe_down")         /* a foe was destroyed; value = its kind (FoeKind: 0 raider, 1 bomber, 2 mine) */
+GAME_EVENT(ROCK_BROKEN,     "rock_broken")      /* a rock was shot apart; value = its size (3 big .. 1 small) */
+GAME_EVENT(CELL_TAKEN,      "cell_taken")       /* a power cell was picked up; value = cells now carried */
+GAME_EVENT(CELLS_DOCKED,    "cells_docked")     /* cells delivered through the dock; value = how many at once */
+GAME_EVENT(HULL_SEEDED,     "hull_seeded")      /* a bomber reached the ring and seeded the swarm; value = cells taken */
+GAME_EVENT(HULL_SCRUBBED,   "hull_scrubbed")    /* the player shot swarm off the hull; value = cells cleared */
+GAME_EVENT(CRATE_TAKEN,     "crate_taken")      /* a weapon crate was picked up; value = the weapon (WeaponId) */
+GAME_EVENT(TARGET_LOCKED,   "target_locked")    /* the lock closed on a foe; value = its kind */
+GAME_EVENT(SHIELD_HIT,      "shield_hit")       /* the shield took a hit and held; value = shield left, percent */
+GAME_EVENT(STATION_LOST,    "station_lost")     /* the swarm took the ring: the game ends */
+GAME_EVENT(BOOST_STARTED,   "boost_started")    /* the afterburner lit */

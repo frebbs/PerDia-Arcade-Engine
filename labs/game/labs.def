@@ -1,0 +1,60 @@
+/* =============================================================================
+ * game/labs.def: the list of labs, one line each (an X-macro list)
+ *
+ *     LAB(ID, name, Type, "TITLE", "ONE LINE ABOUT IT")
+ *
+ *   ID      the enum value LAB_ID (game/lab.h)
+ *   name    the lab's file names (game/lab_<name>.h / .c), its functions
+ *           (lab_<name>_start, _update, _draw, _bot), its member of the
+ *           LabState union and what PERDIA_LAB=<name> picks
+ *   Type    its state struct, declared in game/lab_<name>.h
+ *   TITLE   its name on the header strip and in the list
+ *   ONE LINE what it shows, under the title
+ * The words use the vector font's characters only (printable ASCII: render/vecfont.h); tests/test_labs.c checks.
+ *
+ * The order is the order of the labs in the program (TAB goes to the next).
+ * HELLO stays first; every other lab goes in ALPHABETICAL order of its name,
+ * so labs added on different branches land on different lines and merge
+ * without a fight. No #pragma once on purpose: game/lab.h and game/lab.c
+ * include this file several times with LAB defined differently.
+ * ============================================================================= */
+
+LAB(HELLO, hello, LabHello, "HELLO", "THE LABS THEMSELVES: A 2D SHAPE AND A 3D CUBE")
+LAB(BAKE_TEXT, bake_text, LabBakeText, "BAKE TEXT", "A TEXT FILE BAKED INTO THE PROGRAM AT BUILD TIME")
+LAB(COCKPIT, cockpit, LabCockpit, "COCKPIT", "A CANOPY FRAME AND DASH GAUGES THAT SWAY WITH THE CRAFT")
+LAB(DIALOGUE, dialogue, LabDialogue, "DIALOGUE", "A DIALOGUE BOX: TYPING - PAGES - SPEAKERS - A CHOICE - A BRANCH")
+LAB(DOORS2D, doors2d, LabDoors2d, "DOORS 2D", "PLACES JOINED BY DOORS: A FADE BETWEEN ROOMS - A LOCKED DOOR AND ITS KEY")
+LAB(DVEC3, dvec3, LabDvec3, "DVEC3", "A SCENE 1E9 M OUT: PLAIN FLOATS SNAP - DOUBLES FROM A FLOATING ORIGIN HOLD STILL")
+LAB(EYEVIEW, eyeview, LabEyeview, "EYEVIEW", "A PLANE SEEN FROM INSIDE IT: ONE LINE OF LIGHT DIMMED BY FOG")
+LAB(FAR_BODIES, far_bodies, LabFarBodies, "FAR BODIES", "A VAST PLANET DRAWN NEAR AND SORTED BY ITS OUTLINE. FIRE: WITH AND WITHOUT")
+LAB(FOG2D, fog2d, LabFog2d, "FOG 2D", "DARKNESS WITH HOLES ROUND A LANTERN AND LAMPS: SHAPES DIMMED BY THE LIGHT")
+LAB(JOBS, jobs, LabJobs, "JOBS", "A FIELD SPLIT INTO ROW JOBS ON WORKER THREADS: THE SAME WORLD WITH 0 OR 8. FIRE: WORKERS")
+LAB(JOURNAL, journal, LabJournal, "JOURNAL", "A LOGBOOK OF ENTRIES: TABS - UNREAD MARKS - SAVED TO TEXT AND READ BACK")
+LAB(KEPLER, kepler, LabKepler, "KEPLER", "ORBITS FROM THE CLOCK: RINGS IN 3D AND GRAVITY WELLS")
+LAB(LAUNCH_LINES, launch_lines, LabLaunchLines, "LAUNCH LINES", "THE LINES UNDER A CRAFT ON THE LAUNCH SCREEN: THE GAME CHOOSES")
+LAB(LAYERS, layers, LabLayers, "LAYERS", "THE INTERFACE DRAWN AFTER THE BLOOM: SCENE - INTERFACE - SHOW. FIRE: SWAP")
+LAB(NOISE3D, noise3d, LabNoise3d, "NOISE 3D", "A SLICE MOVING THROUGH 3D NOISE IN DOUBLES. FIRE: PLAIN - FBM - RIDGED")
+LAB(ORBIT3D, orbit3d, LabOrbit3d, "ORBIT 3D", "AN ORBIT STEPPED BESIDE ITS CLOCK GHOST - A CRAFT TO PUSH - THE SHADOW. FIRE/ALT: PUSH")
+LAB(ORTHO_PICK, ortho_pick, LabOrthoPick, "ORTHO PICK", "ORTHOGRAPHIC BESIDE PERSPECTIVE - AND PICKING WITH THE POINTER")
+LAB(PARTICLES, particles, LabParticles, "PARTICLES", "PARTICLES IN A ZOOMING CAMERA: SCALES THAT NEST")
+LAB(PEOPLE2D, people2d, LabPeople2d, "PEOPLE 2D", "A TOWN THAT KEEPS ITS DAY: SCHEDULES WALKS AND A GOAL WALKER")
+LAB(POINTER_STICK, pointer_stick, LabPointerStick, "POINTER STICK", "STEER BY WHERE THE POINTER IS: DEAD ZONE + REACH + CURVE. ALT: MOUSE-LOOK LIVE")
+LAB(POLY2D, poly2d, LabPoly2d, "POLY2D", "TURNED SHAPES PUSHED APART BY THE SEPARATING AXIS TEST")
+LAB(RIG3D, rig3d, LabRig3d, "RIG 3D", "CAMERA RIGS ROUND A CRAFT: FIRST - THIRD - ORBIT - TOP. FIRE: THE NEXT, BLENDED")
+LAB(ROUTES, routes, LabRoutes, "ROUTES", "TRAFFIC ON ROUTES: FAR ONES BY TIME AND NEAR ONES STEERED")
+LAB(SAVE_SLOTS, save_slots, LabSaveSlots, "SAVE SLOTS", "PROGRESS KEPT IN SLOTS. IN MEMORY HERE: NO FILES")
+LAB(SCREEN_LAYOUT, screen_layout, LabScreenLayout, "SCREEN LAYOUT", "THE OTHER SCREENS AS TABLES OF PARTS: DEFAULT OR CHANGED. FIRE: SCREEN  ALT: TABLE")
+LAB(SCRIPT, script, LabScript, "SCRIPT", "A SCENE OF DIALOGUE FROM TEXT: LINES - A CHOICE - FLAGS - A BRANCH - A LOOP")
+LAB(SDFFONT, sdffont, LabSdffont, "SDF FONT", "A REAL FONT FROM A DISTANCE FIELD ATLAS: TWO WEIGHTS - SIZES - TABULAR DIGITS")
+LAB(SPEEDFX, speedfx, LabSpeedfx, "SPEED FX", "A WIDER VIEW AT SPEED / A SPOOL AND A JUMP TUNNEL")
+LAB(SPHERE3D, sphere3d, LabSphere3d, "SPHERES", "LIT SPHERES AND RINGS: TURN ROUND THEM AND ZOOM IN")
+LAB(STORY_FRONTEND, story_frontend, LabStoryFrontend, "STORY FRONT END", "A STORY TITLE MENU: NEW GAME - CONTINUE - LOAD AND WHERE EACH LEADS")
+LAB(SYNTH, synth, LabSynth, "SYNTH", "A SOUND LAYER STARTS LATE OR STRIKES EACH NOTE AGAIN")
+LAB(THEME_FACE, theme_face, LabThemeFace, "THEME FACE", "EVERY SCREEN'S WORDS IN THE THEME'S FACE AND LAYER. FIRE: THE NEXT LOOK")
+LAB(TILEMAP_MINIMAP, tilemap_minimap, LabTilemapMinimap, "TILE MAP MINIMAP", "A MAP OF A TILE MAP IN A HUD CORNER: WALLS SEEN AS YOU GO")
+LAB(TITLE_LAYOUT, title_layout, LabTitleLayout, "TITLE LAYOUT", "A TITLE MADE OF PARTS: MOVED - RESTYLED - A PART OF THE GAME. FIRE: LAYOUT  ALT: WORDS")
+LAB(TRACKPAD, trackpad, LabTrackpad, "TRACKPAD", "SCROLL BOTH WAYS AND PINCH ON A MAP: WHAT EACH GESTURE READS")
+LAB(UI, ui, LabUi, "UI", "THE INTERFACE: PIECES TO READ AND TO ACT ON - POINTER AND KEYS. ALT: STYLE")
+LAB(UI_SCREEN, ui_screen, LabUiScreen, "UI SCREEN", "PINS ON A WORLD - AN OPTIONS SCREEN OVER IT - BACKDROPS - STYLES FROM TEXT. ALT: OPEN")
+LAB(VECFONT, vecfont, LabVecfont, "VECFONT", "EVERY ASCII CHARACTER IN THREE FACES, WRAPPED AND STYLED")
+LAB(WANTS_BACK, wants_back, LabWantsBack, "WANTS BACK", "BACKSPACE OR PAD B SHUTS A PANEL THE WORLD DRAWS")

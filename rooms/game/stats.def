@@ -1,0 +1,15 @@
+/* =============================================================================
+ * game/stats.def: the ROOMS game's own lifetime statistics (game manifest)
+ *
+ * The engine counts what every game has (systems/stats.h: games, score, waves,
+ * shots, lives lost...). A game adds its own here, one line each:
+ *
+ *     GAME_STAT(ID, "key_in_stats_cfg", "LABEL ON SCREEN", kind, EVENT, amount)
+ *
+ * kind is STAT_ADD (adds up) or STAT_BEST (keeps the highest). The stat
+ * changes by 'amount' whenever EVT_<EVENT> arrives; 'amount' may use the
+ * event as 'e' (e->value). An X-macro list, like game/events.def.
+ * ============================================================================= */
+
+GAME_STAT(ENEMIES, "enemies", "CRAWLERS SHOT", STAT_ADD, ENEMY_SHOT,   1)
+GAME_STAT(CHESTS,  "chests",  "CHESTS OPENED", STAT_ADD, CHEST_OPENED, 1)

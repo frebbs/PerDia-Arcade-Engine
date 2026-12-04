@@ -1,0 +1,20 @@
+/* =============================================================================
+ * game/art.def: the ARENA game's images (part of the game manifest)
+ *
+ *     GAME_ART(ID, "path relative to the executable")   -> the id ART_ID
+ *
+ * Every image is OPTIONAL: where the file is missing (none ships with this
+ * game) the thing is drawn as a vector shape. To give something a picture,
+ * put a PNG at its path under this game's assets/ folder and rebuild; see
+ * render/art.h and docs/MAKING_A_GAME.md. An X-macro list, like
+ * game/events.def.
+ * ============================================================================= */
+
+GAME_ART(PLAYER_A,      "assets/sprites/player_a.png")        /* the three figures' pictures for the launch screen (game/ship.h) */
+GAME_ART(PLAYER_B,      "assets/sprites/player_b.png")
+GAME_ART(PLAYER_C,      "assets/sprites/player_c.png")
+GAME_ART(WALKER,        "assets/sprites/walker.png")          /* seen from the front (it is not flipped to face the figure) */
+GAME_ART(FLYER,         "assets/sprites/flyer.png")           /* a strip of FLYER_FRAMES frames side by side: its wings beating */
+GAME_ART(PICKUP_SPREAD, "assets/sprites/pickup_spread.png")
+GAME_ART(PICKUP_RAPID,  "assets/sprites/pickup_rapid.png")
+GAME_ART(PICKUP_POINTS, "assets/sprites/pickup_points.png")

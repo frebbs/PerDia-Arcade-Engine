@@ -1,0 +1,24 @@
+# =============================================================================
+# This game's achievements
+#
+# One [id] section per achievement. The id is what the progress file uses,
+# so don't rename an id once players have progress (name/desc are free).
+#
+#   name, desc   shown in game: the vector font (printable ASCII: render/vecfont.h)
+#   event        what counts: an event name from core/events.c (game_started,
+#                wave_cleared, shot_fired, score_changed, combo_changed,
+#                game_over...) or one of the game's own (game/events.def)
+#   count        how many matching events unlock it (default 1)
+#   filters      min_wave, min_score, min_difficulty, flawless = 1, perfect = 1,
+#                min_value = N, mode = classic / endless / daily
+#                (the engine's sample/data/achievements.txt shows each)
+#   icon         optional: kill, wave, skill, score, hard, boss, power, bonus,
+#                cosmos or ship
+#
+# Order here = order on the achievements screen.
+# =============================================================================
+
+[first_game]
+name  = FIRST STEPS
+desc  = START YOUR FIRST GAME
+event = game_started

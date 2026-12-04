@@ -1,0 +1,13 @@
+/* =============================================================================
+ * game/sounds.def: which sound each of the ROOMS game's events plays (game
+ * manifest)
+ *
+ *     GAME_EVENT_SOUND(EVENT, SOUND, volume)   EVT_<EVENT> plays SFX_<SOUND>
+ *
+ * The engine's own events have their rows in audio/sound_events.c. An event
+ * with no row is silent. An X-macro list, like game/events.def.
+ * ============================================================================= */
+
+GAME_EVENT_SOUND(ENEMY_SHOT,   POP,   0.9f)
+GAME_EVENT_SOUND(CHEST_OPENED, MEDAL, 1.0f)
+GAME_EVENT_SOUND(KEY_TAKEN,    POWERUP, 1.0f)

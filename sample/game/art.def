@@ -1,0 +1,16 @@
+/* =============================================================================
+ * game/art.def: the SAMPLE GAME's images (part of the game manifest)
+ *
+ *     GAME_ART(ID, "path relative to the executable")   -> the id ART_ID
+ *
+ * Every image is OPTIONAL: where the file is missing (none ships with this
+ * game) the thing is drawn as a vector shape. To give something a picture,
+ * put a PNG at its path under this game's assets/ folder and rebuild; see
+ * render/art.h and docs/MAKING_A_GAME.md. An X-macro list, like
+ * game/events.def.
+ * ============================================================================= */
+
+GAME_ART(SHIP_A, "assets/sprites/ship_a.png")   /* the three craft (game/ship.h) */
+GAME_ART(SHIP_B, "assets/sprites/ship_b.png")
+GAME_ART(SHIP_C, "assets/sprites/ship_c.png")
+GAME_ART(POD,    "assets/sprites/pod.png")      /* the drifting target */

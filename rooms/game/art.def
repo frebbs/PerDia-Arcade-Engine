@@ -1,0 +1,16 @@
+/* =============================================================================
+ * game/art.def: the ROOMS game's images (part of the game manifest)
+ *
+ *     GAME_ART(ID, "path relative to the executable")   -> the id ART_ID
+ *
+ * Every image is OPTIONAL: where the file is missing (none ships with this
+ * game) the thing is drawn as a vector shape. To give something a picture,
+ * put a PNG at its path under this game's assets/ folder and rebuild; see
+ * render/art.h and docs/MAKING_A_GAME.md. An X-macro list, like
+ * game/events.def.
+ * ============================================================================= */
+
+GAME_ART(PLAYER_A, "assets/sprites/player_a.png")   /* the three heroes' pictures for the launch screen (game/ship.h) */
+GAME_ART(PLAYER_B, "assets/sprites/player_b.png")
+GAME_ART(PLAYER_C, "assets/sprites/player_c.png")
+GAME_ART(CRAWLER,  "assets/sprites/crawler.png")    /* seen from above */

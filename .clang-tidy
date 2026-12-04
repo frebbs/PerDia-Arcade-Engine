@@ -1,0 +1,28 @@
+# clang-tidy settings (M14). Run with:  cmake --build build --target tidy
+# Only checks that find real bugs here; style is left to the code review.
+# Noisy ones are off: memset/snprintf "insecure API" (C11 Annex K, which
+# glibc doesn't have), unchecked snprintf results we size on purpose,
+# swappable parameters and implicit widening (too many false alarms).
+Checks: >
+  -*,
+  clang-analyzer-*,
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -bugprone-implicit-widening-of-multiplication-result,
+  -bugprone-reserved-identifier,
+  -bugprone-assignment-in-if-condition,
+  -bugprone-multi-level-implicit-pointer-conversion,
+  -bugprone-signed-bitwise,
+  -bugprone-branch-clone,
+  misc-redundant-expression,
+  readability-misleading-indentation,
+  readability-duplicate-include,
+  performance-*
+HeaderFilterRegex: '(src/(core|game|render|render3d|audio|systems|states|input|ui|physics)/|tests/).*'
+# The vendored stb libraries are not ours to change.
+ExcludeHeaderFilterRegex: '.*third_party.*'
+# M15 (review T-02): a gate, not advice: any warning fails the tidy target.
+# Keep it at zero; a deliberate exception gets a NOLINT with its reason.
+WarningsAsErrors: '*'

@@ -1,0 +1,11 @@
+/* =============================================================================
+ * game/modes.def: what PerDia Orbit calls the three ways to play
+ *
+ * The engine owns the modes (core/game_mode.h); the game owns the words.
+ * The vector font's characters only. What a mode DOES is in game/world.c:
+ * CLASSIC brings the same waves and rocks every game, the other two follow
+ * the game's seed (DAILY's is the date).
+ * ============================================================================= */
+GAME_MODE(CLASSIC, "CLASSIC", "THE SAME WAVES EVERY GAME")
+GAME_MODE(ENDLESS, "ENDLESS", "NEW WAVES AND ROCKS EVERY GAME")
+GAME_MODE(DAILY,   "DAILY",   "THE DAILY SORTIE: THE SAME FOR EVERYONE TODAY")

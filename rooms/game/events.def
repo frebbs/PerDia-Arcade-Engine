@@ -1,0 +1,17 @@
+/* =============================================================================
+ * game/events.def: the ROOMS game's own events (part of the game manifest)
+ *
+ * The engine has the events every arcade game has (core/events.h: game started,
+ * wave cleared, shot fired, player hit...). A game adds its own here, one
+ * line each:
+ *
+ *     GAME_EVENT(ID, "name_in_data_files")   -> the enum value EVT_ID
+ *
+ * An "X-macro" list: no #pragma once on purpose. core/events.h includes it
+ * with GAME_EVENT defined to make enum values, core/events.c to make the
+ * table of names (used by data/achievements.txt).
+ * ============================================================================= */
+
+GAME_EVENT(ENEMY_SHOT,   "enemy_shot")     /* a crawler was shot; value = the combo it was shot at (1 = none) */
+GAME_EVENT(CHEST_OPENED, "chest_opened")   /* the hero opened a chest; value 1 = the locked one */
+GAME_EVENT(KEY_TAKEN,    "key_taken")      /* the hero picked up the key */

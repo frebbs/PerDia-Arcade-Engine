@@ -1,0 +1,20 @@
+/* =============================================================================
+ * game/sounds.def: which sound each of PerDia Orbit's events plays (manifest)
+ *
+ *     GAME_EVENT_SOUND(EVENT, SOUND, volume)   EVT_<EVENT> plays SFX_<SOUND>
+ *
+ * The engine's own events have their rows in audio/sound_events.c. The sounds
+ * are the engine's synth (audio/sfx.h). An X-macro list, like events.def.
+ * ============================================================================= */
+
+GAME_EVENT_SOUND(FOE_DOWN,      ENEMY_EXPLODE, 0.9f)
+GAME_EVENT_SOUND(ROCK_BROKEN,   BLAST,         0.5f)
+GAME_EVENT_SOUND(CELL_TAKEN,    MEDAL,         0.8f)
+GAME_EVENT_SOUND(CELLS_DOCKED,  EXTRA_LIFE,    0.8f)
+GAME_EVENT_SOUND(HULL_SEEDED,   BOSS_ALARM,    0.7f)
+GAME_EVENT_SOUND(HULL_SCRUBBED, POP,           0.5f)
+GAME_EVENT_SOUND(CRATE_TAKEN,   POWERUP,       0.8f)
+GAME_EVENT_SOUND(TARGET_LOCKED, COMBO_UP,      0.6f)
+GAME_EVENT_SOUND(SHIELD_HIT,    SHIELD_BREAK,  0.6f)
+GAME_EVENT_SOUND(STATION_LOST,  SMART_BOMB,    1.0f)
+GAME_EVENT_SOUND(BOOST_STARTED, SPECIAL_USE,   0.5f)

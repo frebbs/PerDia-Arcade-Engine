@@ -1,0 +1,10 @@
+/* =============================================================================
+ * game/modes.def: what this game calls the three ways to play
+ *
+ * The engine owns the modes (core/game_mode.h); the game owns the words.
+ * One line per mode: its id, its name on the menus, and one line about it
+ * for the launch screen. The vector font's characters only (printable ASCII: render/vecfont.h). What a mode DOES is in game/world.c.
+ * ============================================================================= */
+GAME_MODE(CLASSIC, "CLASSIC", "THE SAME WAVES EVERY GAME")
+GAME_MODE(ENDLESS, "ENDLESS", "NEW WAVES EVERY GAME")
+GAME_MODE(DAILY,   "DAILY",   "THE DAILY RUN: THE SAME WAVES FOR EVERYONE")

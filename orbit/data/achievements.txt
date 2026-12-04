@@ -1,0 +1,135 @@
+# =============================================================================
+# PerDia Orbit's achievements
+#
+# One [id] section per achievement. The id is what the progress file uses,
+# so don't rename an id once players have progress (name/desc are free).
+#
+#   name, desc   shown in game: printable ASCII, the vector font's characters (render/vecfont.h)
+#   event        an event name from core/events.c (game_started, wave_cleared,
+#                shot_fired, player_hit, combo_changed, extra_life,
+#                score_changed, game_over) or one of game/events.def
+#                (foe_down, rock_broken, cell_taken, cells_docked,
+#                hull_seeded, hull_scrubbed, crate_taken, target_locked,
+#                shield_hit, station_lost, boost_started)
+#   count        how many matching events unlock it (default 1)
+#   scope        lifetime (default) or game
+#   filters      min_wave, min_score, min_difficulty, max_lives, flawless = 1,
+#                perfect = 1, value = N, min_value = N, mode = classic/endless/daily
+#   icon         kill, wave, skill, score, hard, boss, power, bonus, cosmos or ship
+#
+# Order here = order on the achievements screen. dock_master opens the
+# Bastion (game/ship.c, GAME_SHIP_ACHIEVEMENT): keep the id.
+# =============================================================================
+
+[first_sortie]
+name  = FIRST SORTIE
+desc  = START YOUR FIRST GAME
+event = game_started
+
+[first_kill]
+name  = FIRST KILL
+desc  = SHOOT DOWN A FOE
+event = foe_down
+icon  = kill
+
+[bomb_squad]
+name  = BOMB SQUAD
+desc  = SHOOT DOWN A BOMBER
+event = foe_down
+value = 1
+icon  = kill
+
+[ace]
+name  = ACE
+desc  = SHOOT DOWN 100 FOES OVER ANY GAMES
+event = foe_down
+count = 100
+icon  = kill
+
+[locked_on]
+name  = LOCKED ON
+desc  = LOCK ON TO 25 FOES IN ONE GAME
+event = target_locked
+count = 25
+scope = game
+icon  = skill
+
+[rock_breaker]
+name  = ROCK BREAKER
+desc  = BREAK 50 ROCKS OVER ANY GAMES
+event = rock_broken
+count = 50
+icon  = cosmos
+
+[first_cell]
+name  = SPARK
+desc  = DOCK A POWER CELL
+event = cells_docked
+icon  = power
+
+[full_bay]
+name  = FULL BAY
+desc  = DOCK 6 CELLS AT ONCE
+event = cells_docked
+min_value = 6
+icon  = power
+
+[dock_master]
+name  = DOCK MASTER
+desc  = DOCK CELLS 10 TIMES OVER ANY GAMES
+event = cells_docked
+count = 10
+icon  = ship
+
+[scrubber]
+name  = SCRUBBER
+desc  = CLEAR 200 SWARM CELLS OFF THE HULL
+event = hull_scrubbed
+count = 200
+icon  = skill
+
+[clean_sweep]
+name  = CLEAN SWEEP
+desc  = CLEAR A WAVE WITHOUT LOSING A LIFE
+event = wave_cleared
+flawless = 1
+min_wave = 3
+
+[wave_five]
+name  = HOLDING THE LINE
+desc  = CLEAR WAVE 5
+event = wave_cleared
+min_wave = 5
+icon  = wave
+
+[wave_ten]
+name  = THE LONG WATCH
+desc  = CLEAR WAVE 10
+event = wave_cleared
+min_wave = 10
+icon  = wave
+
+[chain]
+name  = CHAIN
+desc  = REACH A X8 COMBO
+event = combo_changed
+min_value = 8
+
+[fifty_k]
+name  = FIFTY THOUSAND
+desc  = SCORE 50000 POINTS IN ONE GAME
+event = score_changed
+min_score = 50000
+
+[hard_orbit]
+name  = HARD ORBIT
+desc  = CLEAR WAVE 5 ON HARD OR INSANE
+event = wave_cleared
+min_wave = 5
+min_difficulty = hard
+
+[daily_sortie]
+name  = DAILY SORTIE
+desc  = FINISH A DAILY GAME
+event = game_over
+mode  = daily

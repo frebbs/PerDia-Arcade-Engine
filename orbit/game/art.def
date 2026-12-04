@@ -1,0 +1,19 @@
+/* =============================================================================
+ * game/art.def: PerDia Orbit's images (part of the game manifest)
+ *
+ *     GAME_ART(ID, "path relative to the executable")   -> the id ART_ID
+ *
+ * Every image is OPTIONAL and none ships: everything is drawn as vectors.
+ * The three fighters may be given pictures for the launch screen, and the
+ * HOW TO PLAY rows use these ids for their icons (a bright dot without the
+ * file). An X-macro list, like game/events.def.
+ * ============================================================================= */
+
+GAME_ART(SHIP_A, "assets/sprites/lancer.png")    /* the three fighters (game/ship.h) */
+GAME_ART(SHIP_B, "assets/sprites/wasp.png")
+GAME_ART(SHIP_C, "assets/sprites/bastion.png")
+GAME_ART(RAIDER, "assets/sprites/raider.png")    /* HOW TO PLAY's icons */
+GAME_ART(BOMBER, "assets/sprites/bomber.png")
+GAME_ART(MINE,   "assets/sprites/mine.png")
+GAME_ART(CELL,   "assets/sprites/cell.png")
+GAME_ART(CRATE,  "assets/sprites/crate.png")

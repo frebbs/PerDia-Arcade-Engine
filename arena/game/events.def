@@ -1,0 +1,19 @@
+/* =============================================================================
+ * game/events.def: the ARENA game's own events (part of the game manifest)
+ *
+ * The engine has the events every arcade game has (core/events.h: game started,
+ * wave cleared, shot fired, player hit...). A game adds its own here, one
+ * line each:
+ *
+ *     GAME_EVENT(ID, "name_in_data_files")   -> the enum value EVT_ID
+ *
+ * An "X-macro" list: no #pragma once on purpose. core/events.h includes it
+ * with GAME_EVENT defined to make enum values, core/events.c to make the
+ * table of names (used by data/achievements.txt).
+ * ============================================================================= */
+
+GAME_EVENT(ENEMY_SHOT,     "enemy_shot")       /* an enemy was shot; value = its EnemyKind (0 = a walker, 1 = a flyer) */
+GAME_EVENT(PICKUP_DROPPED, "pickup_dropped")   /* a shot enemy left a pickup; value = its PickupKind */
+GAME_EVENT(PICKUP_TAKEN,   "pickup_taken")     /* the figure took one; value = its PickupKind (0 = spread, 1 = rapid, 2 = points) */
+GAME_EVENT(WEAPON_ENDED,   "weapon_ended")     /* a timed weapon ran out; value = the Weapon it was */
+GAME_EVENT(CRATE_BROKEN,   "crate_broken")     /* a shot broke a crate */

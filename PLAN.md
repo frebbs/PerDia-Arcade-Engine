@@ -3,7 +3,9 @@
 ## Why
 PerDia Arcade Engine is the engine for neon arcade games in C17 + SDL3 / SDL_GPU: flat 2D (fixed shooters, side views,
 top-down rooms) and perspective 3D drawn through the same 2D batch (a fighter flying every way up round a ring
-station). It began as the engine two arcade games shared and was called Neon Kit (up to 0.54), then PerDia Engine
+station). It began as the engine two arcade games shared ([Neon Thicket](https://github.com/frebbs/Neon-Thicket) and
+[Neon Bulwark](https://github.com/frebbs/Neon-Bulwark), both now archived) and was called Neon Kit up to 0.54 (its old
+repository, [Neon-Kit](https://github.com/frebbs/Neon-Kit), is archived and points here), then PerDia Engine
 (0.55 to 0.62), when it also grew a lit, depth-buffered 3D pass for worlds seen from inside.
 
 ## The split (decided 2026-12-04, done in 1.0)

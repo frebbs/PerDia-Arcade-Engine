@@ -57,7 +57,7 @@ does every merge. So that parallel branches merge without conflicts, **a branch 
 or `VERSION`**: it hands its CHANGELOG entry over in its report and the merge writes it. Builds are cheap on the workstation.
 
 ## Assets
-Generated with a local ComfyUI (the tools find it through `COMFYUI_DIR`); the pipeline and the rules about recording every prompt and seed and pinning every model's licence come from the two games (K4).
+Generated with a local ComfyUI (the tools find it through `COMFYUI_DIR`); the pipeline and the rules about recording every prompt and seed and pinning every model's licence come from the two games the engine grew from (K4), Neon Thicket and Neon Bulwark, both now archived ([Neon-Thicket](https://github.com/frebbs/Neon-Thicket), [Neon-Bulwark](https://github.com/frebbs/Neon-Bulwark)).
 
 ## Build and run
 ```sh

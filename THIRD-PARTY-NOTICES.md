@@ -1,9 +1,7 @@
 # Third-party notices
 
-This game uses the following third-party software and AI models. Their licences are reproduced or linked below.
-
-> Rows marked "Planned" are not used by any shipped asset yet; each becomes final when its first asset is
-> committed, with the licence text pinned in `assets/licenses/`.
+This engine uses the following third-party software. Their licences are reproduced or linked below. The AI models
+at the end are not part of the engine: they are tools a game may use to make its own assets.
 
 ## Libraries
 
@@ -41,17 +39,22 @@ By The Inter Project Authors, https://github.com/rsms/inter (release 4.1: `Inter
 the SIL Open Font License, Version 1.1; the full text is in `assets/fonts/Inter-LICENSE.txt`. The build turns the
 two files into distance-field atlases (`tools/bake_font.c`, `render/sdffont.h`) that are compiled into the engine.
 
-## Tools used to make the assets (not distributed)
+## Asset tools a game may use (not distributed)
 
-| Assets | Model | Licence | Status |
-|---|---|---|---|
-| Sprites and backgrounds | Z-Image-Turbo (Tongyi-MAI) | Apache 2.0 | **In use** |
-| The Coil head (an edit of the segment sprite); later sprite variants and damage states | Qwen-Image-Edit-2509 (Qwen team, Alibaba) | Apache 2.0 (verified 2026-11-27, pinned in assets/licenses/) | Used |
-| Cut-outs | BiRefNet (github.com/ZhengPeng7/BiRefNet) | MIT, pinned in `assets/licenses/birefnet_LICENSE.txt` | **In use** (the groves' trees, `assets/groves/`, 2026-11-28) |
-| 4K upscaling | 4xNomosWebPhoto_RealPLKSR by Philip Hofmann (github.com/Phhofm/models), RealPLKSR architecture | CC BY 4.0 (attribution: this line) | **In use** (backgrounds and the groves' layers in 4K) |
-| Music | ACE-Step 1.5 | MIT | **In use** |
-| Organic sound layers (optional) | Stable Audio Open 1.0, Stability AI | Stability AI Community Licence ("Powered by Stability AI") | Approved; only if a sample beats the synth |
-| Video loops and motion reference | Wan 2.2 TI2V-5B (Wan-AI, Alibaba) | Apache 2.0 | Planned (M9) |
+The engine ships no art, music or video, and nothing made by these models is in this repository. They are the models
+the asset scripts in `tools/` were used with; a game that uses one records what it made in its own
+`assets/SOURCES.md` and keeps the model's licence with its assets. Pinned licence texts are in `assets/licenses/`
+(its README says which file is which).
+
+| Use | Model | Licence |
+|---|---|---|
+| Sprites and backgrounds | Z-Image-Turbo (Tongyi-MAI) | Apache 2.0, pinned |
+| Edits of a sprite (variants, damage states) | Qwen-Image-Edit-2509 (Qwen team, Alibaba) | Apache 2.0 (verified 2026-11-27), pinned |
+| Cut-outs (`tools/cutout.py`) | BiRefNet (github.com/ZhengPeng7/BiRefNet) | MIT, pinned |
+| 4K upscaling | 4xNomosWebPhoto_RealPLKSR by Philip Hofmann (github.com/Phhofm/models), RealPLKSR architecture | CC BY 4.0 (attribution: this line), pinned |
+| Music (`tools/gen_music.py`) | ACE-Step 1.5 | MIT, pinned |
+| Organic sound layers (optional) | Stable Audio Open 1.0, Stability AI | Stability AI Community Licence ("Powered by Stability AI"), not pinned |
+| Video loops and motion reference (baked by `tools/video_to_atlas.py`) | Wan 2.2 TI2V-5B (Wan-AI, Alibaba) | Apache 2.0, pinned |
 
 ## Build tools (not distributed)
 glslc (shaderc, Apache 2.0), CMake, Ninja, Python 3 (the tuning baker and asset scripts).

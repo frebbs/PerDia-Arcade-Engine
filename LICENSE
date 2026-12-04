@@ -23,7 +23,7 @@ SOFTWARE.
 ---
 
 Scope: this licence covers the source code, tests, tools, build files, shaders
-(assets/shaders/) and data files (data/). The art and music in assets/sprites/,
-assets/backgrounds/, assets/music/ and assets/video/ are licensed separately under CC BY-NC 4.0:
-see assets/LICENSE. Third-party code keeps its own licence: see
+(assets/shaders/), interface styles (assets/styles/) and data files (data/).
+The engine ships no art, music or video (assets/LICENSE). The Inter font files
+(assets/fonts/) and third-party code keep their own licences: see
 THIRD-PARTY-NOTICES.md.

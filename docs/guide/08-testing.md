@@ -80,7 +80,6 @@ its last phase, the particle pool kept full). `PERDIA_BENCH_SECONDS=2` shortens 
 **Is it the CPU or the GPU?** Each scene's report has a line for that:
 ```
 BENCH |   cpu 8.04 ms a frame | swapchain wait avg 0.01 max 0.02 ms (0 % of the frame) | gpu still busy at 0 % of frames ready | bound by: the CPU
-BENCH |   depth pass: vertices 106257 / 262144, dropped 0
 ```
 `cpu` is what the CPU worked on (update + draw + submit, less its waits). `swapchain wait` is the CPU idle, waiting
 for the GPU (or, with vsync on, the display) to free an image; "gpu still busy" counts frames the CPU had ready while

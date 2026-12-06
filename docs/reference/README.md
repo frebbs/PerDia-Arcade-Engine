@@ -10,7 +10,7 @@ To find a function: `grep -rn 'fog3_linear' docs/reference/` (each declaration i
 |---|---|---|---|
 | [`core`](core.md) | 22 | 190 | the App and main loop, the event bus, randomness, maths, hashes and noise, paths, tuning, snapshots, the benchmark, the start-up checks |
 | [`render`](render.md) | 27 | 239 | the GPU renderer and its post-effects, textures and shaders, the vector font, neon lines, sprites and pictures, a 2D camera, particles, backdrops |
-| [`render3d`](render3d.md) | 24 | 203 | 3D views drawn through the 2D renderer: vectors, cameras, painter's sorting, meshes, clipping, orientation, particles, fog, sky, lands; the lit depth pass, posed shapes and the world toolset's props |
+| [`render3d`](render3d.md) | 24 | 203 | 3D views drawn through the 2D renderer: vectors, cameras, painter's sorting, meshes, clipping, orientation, particles, fog, sky, lands, camera rigs, orbits, spheres |
 | [`physics`](physics.md) | 16 | 153 | world building that knows no game: land, blocks, tile maps, generated maps and lands, flow fields, aiming, 2D shots, 3D collisions, scattering |
 | [`input`](input.md) | 2 | 39 | keyboard, gamepad and mouse turned into the game's actions and axes, rebinding |
 | [`audio`](audio.md) | 7 | 34 | the mixer, the synth, WAV and OGG music, events turned into sounds |

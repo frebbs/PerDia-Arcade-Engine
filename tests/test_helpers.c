@@ -762,7 +762,7 @@ static void test_body_in_maze(void)
 /* The benchmark's GPU numbers (core/bench.h, "gpu" and "bound by"): the
  * CPU's own time leaves out the waits; a pipelined run is decided by the
  * swapchain wait, a serialised one by the two times side by side; the report
- * lines say so, and the depth pass's peaks come out as reported. */
+ * lines say so. */
 static void test_bench_gpu(void)
 {
     /* Pipelined, CPU-bound: 8 ms frames of 6 ms update + draw, almost no wait. */

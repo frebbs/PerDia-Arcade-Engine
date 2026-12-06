@@ -462,6 +462,29 @@ static void test_long_id(void)
     CHECK(n == 1 && a.count == 1 && SDL_strcmp(a.defs[0].id, "short_one") == 0);
 }
 
+/* The table holds ACH_MAX achievements and no more: the ones a file defines
+ * past that are logged and left out, the first ACH_MAX are all kept, and the
+ * save's text still has room for every one of them (1.1 raised ACH_MAX from
+ * 64 to 128: a large game had passed it). */
+static void test_cap(void)
+{
+    static Achievements a;   /* static: the table is too big for the stack, and lives for the whole program */
+    achievements_init(&a);
+    static char text[16384];
+    text[0] = '\0';
+    for (int k = 0; k < ACH_MAX + 3; k++) {
+        char one[96];   /* one definition: far shorter than this */
+        SDL_snprintf(one, sizeof one, "[cap_%d]\nname = CAP\nevent = shot_fired\ncount = 1\n", k);
+        SDL_strlcat(text, one, sizeof text);
+    }
+    const int n = achievements_parse_defs(&a, text);
+    char last[ACH_ID_LEN];
+    SDL_snprintf(last, sizeof last, "cap_%d", ACH_MAX - 1);
+    CHECK(ACH_MAX >= 128 && n == ACH_MAX && a.count == ACH_MAX);
+    CHECK(SDL_strcmp(a.defs[0].id, "cap_0") == 0 && SDL_strcmp(a.defs[ACH_MAX - 1].id, last) == 0);
+    CHECK(achievements_find(&a, "cap_0") == 0 && achievements_find(&a, last) == ACH_MAX - 1);
+}
+
 /* M14: every event type has a name, and the name leads back to it (the
  * names table is kept in step with the enum by hand). */
 static void test_event_names(void)
@@ -534,6 +557,7 @@ int main(void)
     test_stats_stay_in_range();
     test_drawable_text();
     test_long_id();
+    test_cap();
     test_event_names();
     test_full_files();
     return test_finish();

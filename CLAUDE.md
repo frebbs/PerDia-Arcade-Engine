@@ -28,8 +28,8 @@ Work is done on a Linux workstation with an AMD GPU on Vulkan ([docs/HARDWARE.md
 ## What goes in the repository
 Everything tracked is written to be read by the public: code, comments and documents are **impersonal**. No records of
 conversations between people or with an AI agent, no "who asked for what", no private circumstances. State decisions and
-their reasons as facts ("Decided 2026-11-28: ..."). Session memory that cannot be public goes in `NOTES.local.md`
-(gitignored, kept only on the development machine): read it at the start of a session, add to it at the end.
+their reasons as facts ("Decided 2026-11-28: ..."). Session notes that are not meant for the public stay out of the repository
+(a gitignored `NOTES.local.md`).
 
 ## Documentation
 **With every change** (decided 2026-12-02; before, every document was kept up with every change, and the documents cost as much as the code): the header comments (every public header opens with its job, pattern, ownership and an ` * Example (from <file>):`; every public function and type has a comment directly above it; behaviour kept on purpose says "On purpose:"), docs/reference/ (a page per public header, made by `tools/api_index.py --write`; the `engine.api_reference` test fails when a page differs from its header), one CHANGELOG.md entry (what the version changes for a game, with its migration line), and whatever the `engine.docs` test checks (the cookbooks' snippets are verbatim copies marked `<!-- from: path -->`).
@@ -43,7 +43,7 @@ branch. In any document, never describe merged work as untried, unfinished or wa
 - **Never work on `main` directly.** Each milestone or feature gets its own branch (`feature/k1-import`, ...).
 - **A branch that passes the short check and whose diff was read is merged to `main` at once** (decided 2026-12-02; no go-ahead is waited for). The merge raises `VERSION` when a game could notice the change, writes the CHANGELOG entry, and deletes the branch and its worktree; open branches are then rebased.
 - Commit messages end with the Co-Authored-By attribution line.
-- Don't push anywhere unless asked.
+- Remote: `origin`, a private GitLab project. Never add a GitHub remote here. Don't push anywhere unless asked.
 
 ## Subagents (Claude Code)
 `.claude/agents/` holds three subagents for a session started in this folder: **gate-runner** (Haiku: builds, runs

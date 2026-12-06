@@ -311,7 +311,7 @@ bool achievements_write_progress(Achievements *a, const char *path)
     /* Room for every achievement at its longest, not a guess: an id is
      * under ACH_ID_LEN characters, and each may have an "[unlocked]" line
      * ("id = 1") and a "[progress]" line ("id = " and an int of at most 11
-     * characters). The first lines name the game. About 6 KB. */
+     * characters). The first lines name the game. About 12 KB. */
     enum { TEXT_MAX = 128 + (int)sizeof GAME_WINDOW_NAME + ACH_MAX * (2 * ACH_ID_LEN + 32) };
     char text[TEXT_MAX];
     size_t len = achievements_format_progress(a, text, sizeof text);

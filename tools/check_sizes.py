@@ -2,9 +2,9 @@
 """tools/check_sizes.py: keeps files and functions from growing into "god" code (M14).
 
 The limits (also in CLAUDE.md):
-  - a source file in src/, gen/ or view/ (.c or .h) at most 800 lines
+  - a source file in src/ (.c or .h) at most 800 lines
   - a test file in tests/ (.c or .h) at most 1200 lines
-  - a function in src/, gen/, view/ at most 80 lines (its opening '{' line to its
+  - a function in src/ at most 80 lines (its opening '{' line to its
                                      closing '}' line, both counted; the signature
                                      line above the '{' is not)
 The game's folder (given as the argument) is checked the same way: its game/
@@ -52,8 +52,6 @@ def main():
     # The engine's own folders, then the game's (its folder is the argument: its
     # game/ counts as src, its tests/ as tests).
     areas = [(ROOT / area, area) for area in FILE_LIMIT]
-    areas.append((ROOT / "gen", "src"))   # the headless host's own code: engine rules
-    areas.append((ROOT / "view", "src"))  # the viewer's, the same
     if len(sys.argv) > 1:
         game = pathlib.Path(sys.argv[1]).resolve()
         areas += [(game / "game", "src"), (game / "tests", "tests")]

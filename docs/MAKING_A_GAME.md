@@ -40,7 +40,7 @@ orbit, top) are in [3D recipes](guide/07-3d-recipes.md).
 
 What every kind shares is in [the cookbook for every kind](guide/cookbook-shared.md). The engine as parts (core, 2d, 3d)
 is drawn in [the parts](diagrams/parts.md). A lit, depth-buffered 3D engine for walking through worlds is a separate
-project, PerDia Arcade Engine.
+project, PerDia Engine.
 
 ## Make the game
 [`tools/new_game.py`](../tools/new_game.py) makes a new game's repository from [the starter](../starter/): one shape that

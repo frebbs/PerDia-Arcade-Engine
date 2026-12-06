@@ -6,10 +6,19 @@ engine's stops the configure).
 
 **The rule:** when a version changes what a game supplies or calls, the entry says exactly what to change ("Must"); the
 examples and the starter are changed in the same branch. "May" = new and optional. Newest first. A branch writes its
-entry under `## Unreleased`; the merge to `main` gives it its number and date and raises `VERSION`.
+entry under `## Unreleased`; the merge gives it its number.
 
 ## Unreleased
 
+## 1.1 (2026-12-05): room for 128 achievements
+
+- May: a game's `data/achievements.txt` may define up to 128 achievements (`ACH_MAX`, 64 before; one defined past
+  the limit is still logged and left out). Found by a game with 68. Nothing to change in a game; the save's format is
+  the same. A new test, `test_cap` in `tests/test_achievements.c`.
+- No change for a game: words left from the lit part corrected (the guide's benchmark and overlay lines, the reference's
+  `render3d` line, DEVELOPERS.md's feature list, `tools/check_sizes.py`'s `gen/` and `view/` folders). The seam for a
+  game's own GPU pass and shaders (`PERDIA_GAME_SHADERS`, `renderer_frame_commands`, `renderer_scene_width`,
+  `shader_load_storage`) is kept: a 2D game uses it for an effect of its own.
 - No change for a game: the README's "Make a game" picture is remade with the name its command uses (`MY GAME`).
 
 ## 1.0 (2026-12-04): the arcade engine, split from PerDia Engine at 0.62
@@ -911,7 +920,7 @@ World past about 8 MB (Neon World's 4 km city with its citizens) overflowed the 
 
 **The gate is the starters and one canary; no compatibility shims** (decided 2026-11-30). `tools/check_games.sh` now
 builds and tests the engine's examples, the three starters as they are AND as games generated from them by
-`tools/new_game.py`, and the canary Neon Bulwark (with its replay fingerprints); the other games on the
+`tools/new_game.py`, and the canary Neon Bulwark (`../8bitGame`, with its replay fingerprints); the other games on the
 engine are samples, outside the gate (Neon Thicket, Neon Skimmer and Neon FPV are archived). It builds and tests with
 `NEON_CHECK_JOBS` threads (12 unless set). `NEON_GAME_NEEDS_KIT` is documentation: a newer one than the engine's is a
 warning, no longer a stop. TECH_DEBT's port log is now the migration notes (what an older game does), not a merge rule.
@@ -1434,7 +1443,7 @@ named `kit_...` is refused (those names are the engine's).
   `SDL_WaitForGPUIdle` and before the renderer and the device go (`core/app.c`).
 - A recipe, "A GPU pass of your own" (docs/MAKING_A_GAME.md): a game's own render pass on the frame's command buffer, drawn
   into the scene as one picture. Neon FPV's depth-buffered 3D pass is the worked example.
-- `tools/check_games.sh` builds and tests Neon FPV too.
+- `tools/check_games.sh` builds and tests Neon FPV (`../3dFpvShooter`) too.
 
 ## 0.25.1 (2026-11-29): two fixes found by the release build
 **Must:** nothing. A game made on 0.25 builds and plays the same.

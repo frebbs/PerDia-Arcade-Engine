@@ -16,7 +16,7 @@ cmake_minimum_required(VERSION 3.26)
 # configure (perdia_add_game). CHANGELOG.md says what each version changed for
 # a game.
 project(PerDiaArcadeEngine
-        VERSION 1.0
+        VERSION 1.1
         DESCRIPTION "An engine for 2D and projected 3D arcade games, written in C"
         LANGUAGES C)
 

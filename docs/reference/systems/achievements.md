@@ -58,7 +58,7 @@ The sizes of the fixed arrays below.
 
 ```c
 enum {
-    ACH_MAX      = 64,   /* at most this many achievements are loaded (M13: 48 in the data file) */
+    ACH_MAX      = 128,  /* at most this many achievements are loaded; a line past it is logged and ignored (64 until 1.1: a large game passed it) */
     ACH_ID_LEN   = 32,   /* sizes INCLUDE the terminating '\0' */
     ACH_NAME_LEN = 32,
     ACH_DESC_LEN = 64,

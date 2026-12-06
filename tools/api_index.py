@@ -55,7 +55,7 @@ OUT = ROOT / "docs" / "reference"
 LAYERS = [
     ("core", "the App and main loop, the event bus, randomness, maths, hashes and noise, paths, tuning, snapshots, the benchmark, the start-up checks"),
     ("render", "the GPU renderer and its post-effects, textures and shaders, the vector font, neon lines, sprites and pictures, a 2D camera, particles, backdrops"),
-    ("render3d", "3D views drawn through the 2D renderer: vectors, cameras, painter's sorting, meshes, clipping, orientation, particles, fog, sky, lands; the lit depth pass, posed shapes and the world toolset's props"),
+    ("render3d", "3D views drawn through the 2D renderer: vectors, cameras, painter's sorting, meshes, clipping, orientation, particles, fog, sky, lands, camera rigs, orbits, spheres"),
     ("physics", "world building that knows no game: land, blocks, tile maps, generated maps and lands, flow fields, aiming, 2D shots, 3D collisions, scattering"),
     ("input", "keyboard, gamepad and mouse turned into the game's actions and axes, rebinding"),
     ("audio", "the mixer, the synth, WAV and OGG music, events turned into sounds"),

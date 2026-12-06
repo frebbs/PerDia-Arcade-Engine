@@ -68,7 +68,7 @@
 #                            (<name>.jpg; a pair: <name>-left.jpg and <name>-right.jpg)
 #           part             (clip) recorded for a join only: no file of its own
 #           exe:PATH         another program for this run, PATH relative to the folder of the
-#                            GAME given on the command line (exe:../halls/perdia_halls): a join
+#                            GAME given on the command line (exe:../orbit/perdia_orbit): a join
 #                            of clips from several games of one build, as the engine's showreel
 # =============================================================================
 
